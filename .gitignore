@@ -1,0 +1,22 @@
+# Python virtual environments
+venv/
+.venv/
+env/
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+
+# Local SQLite databases & Flask instance folder
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Environment variables (secrets, API keys, DATABASE_URL)
+.env
+
+# Testing & IDE files
+.pytest_cache/
+*~
+*.kate-swp
