@@ -1,4 +1,4 @@
-from flask import Blueprint
+from flask import Blueprint, jsonify
 
 main_bp = Blueprint("main", __name__)
 
@@ -9,3 +9,7 @@ def main_bp_home():
 @main_bp.route("/testing")
 def main_test():
     return "THIS IS A TEST"
+
+@main_bp.route("/health", methods=["GET"])
+def health():
+    return jsonify({"Status": "Live", "Message": "API is online."})
