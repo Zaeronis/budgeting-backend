@@ -10,7 +10,6 @@ class Config:
     JWT_ALGORITHM = "HS256"
     TOKEN_TTL_MINUTES = 60
     SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL")
-    DEBUG = os.environ.get("FLASK_DEBUG") == "1"
 
 
 class DevelopmentConfig(Config):
