@@ -12,4 +12,4 @@ def main_test():
 
 @main_bp.route("/health", methods=["GET"])
 def health():
-    return jsonify({"Status": "Live", "Message": "API is online."})
+    return jsonify({"Status": "Live", "Message": "API is online."}), 200

@@ -1,15 +1,11 @@
 import os
 
-from dotenv import load_dotenv
-
-load_dotenv()
-
-
 class Config:
     JWT_SECRET = os.environ.get("JWT_SECRET")
     JWT_ALGORITHM = "HS256"
     TOKEN_TTL_MINUTES = 60
     SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL")
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
 
 
 class DevelopmentConfig(Config):

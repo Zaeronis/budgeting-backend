@@ -30,7 +30,7 @@ Flask-based backend API
 4. Run the application:
 
    ```bash
-   python -m flask --app api:create_app run
+   python app.py
    ```
    
 ## Environment Variables
