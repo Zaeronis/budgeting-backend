@@ -10,6 +10,10 @@ def main_bp_home():
 def main_test():
     return "THIS IS A TEST"
 
+@main_bp.route("/another-test")
+def second_test():
+    return "THIS IS A TEST"
+
 @main_bp.route("/health", methods=["GET"])
 def health():
     return jsonify({"Status": "Live", "Message": "API is online."}), 200
