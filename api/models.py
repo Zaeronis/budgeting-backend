@@ -1,3 +1,5 @@
+#TODO Add Last Logged In Field To User Table
+
 from .extensions import db
 
 class User(db.Model):
