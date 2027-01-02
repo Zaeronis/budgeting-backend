@@ -1,5 +1,5 @@
 from flask import Blueprint, jsonify, request
-from werkzeug.security import generate_password_hash
+from werkzeug.security import generate_password_hash, check_password_hash
 from api.extensions import db
 from api.models import User
 
@@ -94,6 +94,28 @@ def account_register():
             "email": user.email
         }), 201
 
+@main_bp.post("/account/login")
+def login():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({
+                "ERROR": "VALIDATION_ERROR",
+                "MESSAGE": "Request body must be valid JSON."
+            }), 400
+
+    email = data.get("email")
+    password = data.get("password")
+
+    user = User.query.filter_by(email=email).first()
+    if user is None or not check_password_hash(user.password_hash, password):
+        return jsonify({
+                "ERROR": "INVALID_CREDENTIALS",
+                "MESSAGE": "Email/Password is incorrect."
+            }), 401
+    else:
+        return jsonify({
+                "LOGIN": "Login successful."
+            }), 200
 
 @main_bp.route("/health", methods=["GET"])
 def health():
